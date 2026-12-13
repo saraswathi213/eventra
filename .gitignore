@@ -20,3 +20,8 @@ application-local.properties
 .DS_Store
 Thumbs.db
 backend.zip
+# Node.js
+node_modules/
+**/node_modules/
+dist/
+**/dist/

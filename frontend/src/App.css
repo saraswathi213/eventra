@@ -1,0 +1,178 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f9fc;
+  color: #172033;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background: white;
+}
+
+.navbar h2 {
+  font-size: 27px;
+  color: #172033;
+}
+
+.navbar h2 span,
+.hero h1 span {
+  color: #7256df;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #333;
+  margin-right: 25px;
+}
+
+button,
+.explore-btn {
+  background: #7256df;
+  color: white;
+  border: none;
+  padding: 12px 23px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.hero {
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  background: linear-gradient(120deg, #eeeaff, #f8f9fc);
+}
+
+.hero h1 {
+  font-size: 52px;
+  line-height: 1.2;
+  margin: 18px 0;
+}
+
+.hero p {
+  color: #626b7c;
+  line-height: 1.8;
+  max-width: 500px;
+  margin-bottom: 25px;
+}
+
+.tagline {
+  color: #7256df;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.events {
+  text-align: center;
+  padding: 65px 20px;
+}
+
+.events h2 {
+  font-size: 34px;
+  margin: 15px 0;
+}
+
+.events > p {
+  color: #687083;
+}
+
+.event-card {
+  background: white;
+  width: 320px;
+  margin: 35px auto;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px #00000010;
+  text-align: left;
+}
+
+.event-icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.event-card h3 {
+  margin-bottom: 12px;
+}
+
+.event-card p {
+  color: #687083;
+  margin: 12px 0;
+}
+
+.event-card small {
+  font-size: 13px;
+  color: #687083;
+}
+
+.event-card button {
+  width: 100%;
+  margin-top: 15px;
+}
+
+footer {
+  background: #172033;
+  color: white;
+  text-align: center;
+  padding: 22px;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 18px 5%;
+  }
+
+  .navbar a {
+    margin-right: 10px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+}
+.login-form {
+  width: 320px;
+  max-width: 90%;
+  margin: 25px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login-form input,
+.event-card input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  margin: 10px 0;
+  font-size: 15px;
+}
+
+.event-card label {
+  display: block;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+.event-card button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

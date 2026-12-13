@@ -1,142 +1,374 @@
-\# Eventra – Smart Event Booking Platform
+Eventra – Event Ticket Booking System
 
+Eventra is a full-stack web application developed to simplify event management and ticket booking. It allows users to discover upcoming events, book tickets, manage their bookings, and cancel reservations. Administrators can create and manage events and control seat availability.
 
+Technologies Used
 
-\*\*Discover events. Book experiences. Make memories.\*\*
+Backend
 
+Java 17
 
+Spring Boot
 
-Eventra is an event ticket booking platform that allows users to explore upcoming events, book tickets, and manage their bookings. Administrators can create and manage events, track seat availability, and oversee bookings.
+Spring Security
 
+Spring Data JPA
 
+Hibernate
 
-\## Tech Stack
+PostgreSQL
 
+Maven
 
+Frontend
 
-\### Backend
+React.js
 
-\- Java
+Vite
 
-\- Spring Boot
+JavaScript
 
-\- Spring Data JPA
+HTML5
 
-\- Spring Security
+CSS3
 
-\- PostgreSQL
+Tools
 
-\- Maven
+Eclipse IDE
 
+Visual Studio Code
 
+PostgreSQL and pgAdmin
 
-\### Frontend
+Postman
 
-\- React
+Git and GitHub
 
-\- HTML
+Features
 
-\- CSS
+User Module
 
-\- Tailwind CSS
+User registration and login.
 
+Browse upcoming events.
 
+Search events by name.
 
-\### Testing
+View event details, location, date, ticket price, and available seats.
 
-\- JUnit 5
+Book one or more tickets.
 
-\- Mockito
+View personal booking history.
 
+Cancel confirmed bookings before the event starts.
 
+Admin Module
 
-\## Core Features
+Create new events.
 
+Update existing event details.
 
+Delete events.
 
-\- User registration and authentication
+Manage total seat capacity.
 
-\- Role-based access for users and administrators
+Maintain event information.
 
-\- Create, update, and delete events (admin)
+Booking Management
 
-\- Browse and search upcoming events
+Validate ticket quantity.
 
-\- Book tickets with seat availability validation
+Check seat availability before booking.
 
-\- View personal booking history
+Prevent booking for past events.
 
-\- Cancel bookings according to event cancellation rules
+Calculate total booking price.
 
-\- Restore available seats after cancellation
+Store the ticket price at the time of booking.
 
+Maintain booking status (CONFIRMED or CANCELLED).
 
+Restore available seats after successful cancellation.
 
-\## Project Structure
+Prevent repeated cancellation and unauthorized cancellation of another user's booking.
 
-
-
-```text
+Project Structure
 
 Eventra/
-
+│
 ├── backend/
-
 │   └── backend/
-
+│       ├── src/
+│       │   ├── main/
+│       │   │   ├── java/com/eventra/backend/
+│       │   │   │   ├── config/
+│       │   │   │   ├── controller/
+│       │   │   │   ├── dto/
+│       │   │   │   ├── entity/
+│       │   │   │   ├── repository/
+│       │   │   │   └── service/
+│       │   │   └── resources/
+│       │   └── test/
+│       └── pom.xml
+│
 ├── frontend/
-
-├── prompts/
-
+│   ├── public/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   └── main.jsx
+│   ├── package.json
+│   └── index.html
+│
 ├── screenshots/
-
+├── prompts/
+├── .gitignore
 └── README.md
 
-```
+Prerequisites
 
+Make sure the following are installed:
 
+Java JDK 17
 
-\## Setup Instructions
+PostgreSQL
 
+Node.js and npm
 
+Git
 
-Backend setup and database configuration will be documented as development progresses.
+Installation and Setup
 
+1. Clone the Repository
 
+git clone https://github.com/saraswathi213/eventra.git
+cd eventra
 
-\## Running Tests
+2. Database Configuration
 
+Open PostgreSQL using pgAdmin.
 
+Create a database named eventra_db.
 
-Backend tests can be run using:
+Open the backend configuration file:
 
+backend/backend/src/main/resources/application.properties
 
+Configure your local database credentials:
 
-```bash
+spring.application.name=backend
 
-cd backend/backend
+spring.datasource.url=jdbc:postgresql://localhost:5432/eventra_db
+spring.datasource.username=YOUR_USERNAME
+spring.datasource.password=YOUR_PASSWORD
 
-mvn test
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
 
-```
+Replace the username and password placeholders with your PostgreSQL credentials.
 
+Note: Never commit your actual database password or other secrets to GitHub.
 
+3. Run the Backend
 
-\## My AI Usage
+Open a terminal in the backend/backend directory.
 
+Run:
 
+mvnw.cmd spring-boot:run
 
-AI tools were used as development assistants for understanding requirements, discussing architecture, troubleshooting setup issues, reviewing code, and learning testing practices.
+The Spring Boot application starts at:
 
+http://localhost:8080
 
+4. Run the Frontend
 
-All AI assistance will be documented transparently. Full conversation history exports will be maintained in the `prompts/` directory as required by the assessment.
+Open a separate terminal in the frontend directory.
 
+Install the dependencies:
 
+npm install
 
-\## Development Status
+Start the development server:
 
+npm run dev
 
+Open the application in your browser:
 
-Project development is in progress.
+http://localhost:5173
+
+Admin Account Configuration
+
+Newly registered users receive the default USER role.
+
+To grant administrator access to an account, execute the following SQL query in the eventra_db database:
+
+UPDATE users
+SET role = 'ADMIN'
+WHERE email = 'admin@example.com';
+
+Log in using the administrator account to access the Admin Dashboard.
+
+API Endpoints
+
+Authentication
+
+HTTP Method
+
+Endpoint
+
+Description
+
+POST
+
+/api/auth/register
+
+Register a new user
+
+POST
+
+/api/auth/login
+
+Authenticate a user
+
+Events
+
+HTTP Method
+
+Endpoint
+
+Description
+
+GET
+
+/api/events
+
+Retrieve upcoming events
+
+GET
+
+/api/events/search?name=
+
+Search events by name
+
+POST
+
+/api/events
+
+Create an event
+
+PUT
+
+/api/events/{id}
+
+Update an event
+
+DELETE
+
+/api/events/{id}
+
+Delete an event
+
+PUT
+
+/api/events/{id}/seats?totalSeats=
+
+Update event seat capacity
+
+Event creation, updating, deletion, and seat management require administrator access.
+
+Bookings
+
+HTTP Method
+
+Endpoint
+
+Description
+
+POST
+
+/api/bookings?eventId={id}&ticketCount={count}
+
+Book tickets
+
+GET
+
+/api/bookings/my
+
+Retrieve the logged-in user's bookings
+
+DELETE
+
+/api/bookings/{bookingId}
+
+Cancel a booking
+
+Booking endpoints require authentication.
+
+Security
+
+Passwords are stored using BCrypt hashing.
+
+Spring Security handles authentication and authorization.
+
+Administrator-only operations are protected using role-based access.
+
+Users can access and cancel only their own bookings.
+
+Password hashes are excluded from serialized user responses.
+
+Testing
+
+Backend tests are located in:
+
+backend/backend/src/test
+
+The backend test suite includes user registration and authentication-related tests.
+
+The application has also been manually tested for:
+
+User registration and login.
+
+Administrator login.
+
+Event creation and editing.
+
+Ticket booking.
+
+Booking history.
+
+Booking cancellation.
+
+Restoration of available seats after cancellation.
+
+Role-based access restrictions for event management.
+
+My AI Usage
+
+ChatGPT was used as an AI assistance tool during development.
+
+AI assistance was used for:
+
+Understanding and breaking down project requirements.
+
+Planning the application structure.
+
+Learning and implementing backend and frontend functionality.
+
+Debugging errors and resolving implementation issues.
+
+Understanding test cases and validation.
+
+Improving documentation and README preparation.
+
+All suggested code and solutions were reviewed, adapted, and tested during development.
+
+AI Tool Used: ChatGPT
+
+The prompts/ directory is intended to contain the AI conversation history associated with the development sessions, as required by the assessment.
+
+Repository
+
+GitHub: https://github.com/saraswathi213/eventra
 

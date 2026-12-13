@@ -1,4 +1,3 @@
-
 package com.eventra.backend.service;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -19,6 +18,7 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    // Register user
     public User register(String name, String email, String password) {
 
         if (userRepository.existsByEmail(email)) {
@@ -30,5 +30,19 @@ public class UserService {
         User user = new User(name, email, encodedPassword);
 
         return userRepository.save(user);
+    }
+
+    // Login user
+    public User login(String email, String password) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Invalid email or password"));
+
+        if (!passwordEncoder.matches(password, user.getPassword())) {
+            throw new IllegalArgumentException("Invalid email or password");
+        }
+
+        return user;
     }
 }
